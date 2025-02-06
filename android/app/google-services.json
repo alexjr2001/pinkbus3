@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "301170720984",
+    "project_id": "pinkbus-d049e",
+    "storage_bucket": "pinkbus-d049e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:301170720984:android:1334b707f36fa6bd01d7ad",
+        "android_client_info": {
+          "package_name": "com.example.pink_bus1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDDSY6_tRpH2_EY2m_0hXRMRqv5FR1jlEo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:301170720984:android:5942ff0bed1401cc01d7ad",
+        "android_client_info": {
+          "package_name": "com.example.pinkbus3"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDDSY6_tRpH2_EY2m_0hXRMRqv5FR1jlEo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

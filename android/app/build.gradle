@@ -1,0 +1,52 @@
+plugins {
+    id "com.android.application"
+    // START: FlutterFire Configuration
+    id 'com.google.gms.google-services'
+    // END: FlutterFire Configuration
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+dependencies {
+    implementation 'androidx.multidex:multidex:2.0.1' // Añade esta línea
+    implementation 'androidx.work:work-runtime-ktx:2.8.1' 
+    // Otras dependencias pueden estar aquí
+}
+
+android {
+    // Define el namespace correctamente aquí
+    namespace = "com.example.pinkbus3"  // Este es el namespace necesario
+
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_17
+    }
+    kotlin {
+        jvmToolchain(17)
+    }
+    defaultConfig {
+        applicationId = "com.example.pinkbus3" // Asegúrate de que esto sea correcto
+        minSdk = 23  // Actualizado a 23 para cumplir con FirebaseAuth
+        targetSdk = flutter.targetSdkVersion
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+        multiDexEnabled = true
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.debug
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}
