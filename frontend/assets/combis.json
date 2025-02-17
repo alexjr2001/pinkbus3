@@ -1,0 +1,21 @@
+{
+    "combisAvailable": { 
+    "SachacaTiabaya": {
+      "name": "SACHACA - TIABAYA ROSA",
+      "image": "assets/combiSachaca.jpg"
+    },
+    "CorazoncitoSachaca": {
+      "name": "Corazoncito Sachaca",
+      "image": "assets/combiCorazoncito.jpg"
+    },
+    "COTUM": {
+      "name": "COTUM",
+      "image": "assets/combiCotum.jpg"
+    },
+    "CAYMA": {
+      "name": "CAYMA",
+      "image": "assets/combiCayma.jpg"
+    }
+  }
+}
+  

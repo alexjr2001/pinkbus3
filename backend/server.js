@@ -2,6 +2,7 @@ const express = require("express");
 const app = express();
 const clusteringRoutes = require("./routes/clusteringRoutes");
 require("./listeners/realtimeListener"); // Listen to Firebase changes
+require("./listeners/locationVerifier");
 
 app.use("/api", clusteringRoutes);
 

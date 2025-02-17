@@ -9,7 +9,7 @@ function clusterUsers(users) {
         if (used.has(user.id)) return;
         let cluster = {
             id_cluster: `cluster_${clusterId++}`,
-            users: [user.id],
+            users: {[user.id]: true},
             lat: user.lat,
             lng: user.lng
         };
@@ -23,7 +23,7 @@ function clusterUsers(users) {
                 );
 
                 if (distance < 100) {
-                    cluster.users.push(users[i].id);
+                    cluster.users[users[i].id]=true;
                     cluster.lat = (cluster.lat + users[i].lat) / 2;
                     cluster.lng = (cluster.lng + users[i].lng) / 2;
                     used.add(users[i].id);
@@ -31,7 +31,7 @@ function clusterUsers(users) {
             }
         }
         // Only add clusters that have at least one user
-        if (cluster.users.length > 0) {
+        if (Object.keys(cluster.users).length > 0) {
             clusters.push(cluster);
         }
         //console.log(clusters);

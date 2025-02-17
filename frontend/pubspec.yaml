@@ -38,6 +38,8 @@ dependencies:
   google_sign_in: ^6.2.2
   flutter_local_notifications: ^9.8.0
   flutter_foreground_task: ^8.17.0
+  geojson_vi: ^2.0.0
+  latlong2: ^0.9.1
   #workmanager: ^0.5.2
   
   # The following adds the Cupertino Icons font to your application.
@@ -63,7 +65,12 @@ flutter:
   assets:
     - assets/google_logo.png
     - assets/combiSachaca.jpg
+    - assets/combiCayma.jpg
+    - assets/combiCotum.jpg
     - assets/bus_icon.png
+    - assets/my_bus_icon.png
+    - assets/map_style.json
+    - assets/routes/
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.
