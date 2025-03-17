@@ -162,6 +162,7 @@ class _MapScreenState extends State<MapScreen> {
         'latitude': currentLocation.latitude,
         'longitude': currentLocation.longitude,
         'isCombiActive': _isCombiActive.value,
+        'lastUpdated': DateTime.now().millisecondsSinceEpoch,
       });
     });
     if(simular) _simulateUsers();
@@ -265,6 +266,7 @@ class _MapScreenState extends State<MapScreen> {
         "latitude": newPosition.latitude,
         "longitude": newPosition.longitude,
         "isCombiActive": true,
+        "lastUpdated": DateTime.now().millisecondsSinceEpoch,
       });
     }
   }

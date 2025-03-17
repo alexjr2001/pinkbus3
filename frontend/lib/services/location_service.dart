@@ -83,6 +83,7 @@ class LocationService {
       'latitude': location.latitude,
       'longitude': location.longitude,
       'isCombiActive': isCombiActive.value,
+      'lastUpdated': DateTime.now(),
     });
     markers.value = markers.value
       ..removeWhere((m) => m.markerId.value == 'my_combi')
@@ -128,6 +129,7 @@ class LocationService {
         "latitude": newPosition.latitude,
         "longitude": newPosition.longitude,
         "isCombiActive": true,
+        'lastUpdated': DateTime.now(),
       });
     }
   }

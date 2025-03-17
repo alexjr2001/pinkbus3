@@ -2,6 +2,9 @@ const db = require("../config/firebaseService");
 const clusterUsers = require("../utils/clustering");
 
 async function generateClusters(req, res) {
+    /*
+    Generates the clusters for the first time after initializing the application.
+    */
     try {
         const snapshot = await db.ref("combis").once("value");
         const combis = snapshot.val();

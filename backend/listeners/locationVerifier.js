@@ -3,6 +3,7 @@ const geolib = require("geolib");
 const { getRouteFromFile } = require("../utils/geojsonUtils");
 
 const TOLERANCE_METERS = 50;
+const ONE_MINUTE_MILISECONDS = 60000;
 
 /**
  * Verifica si un usuario está dentro de la ruta
@@ -17,6 +18,14 @@ function isUserOnRoute(userLocation, route) {
             { latitude: point.latitude, longitude: point.longitude }
         ) <= TOLERANCE_METERS
     );
+}
+
+function isNotUpdatingLocation(userData){
+    let currentTime = Date.now();
+    if((currentTime - userData.lastUpdated)>ONE_MINUTE_MILISECONDS){
+        return true;
+    }
+    return false;
 }
 
 /**
@@ -53,6 +62,10 @@ async function verifyUserLocations() {
 
                 if (!isUserOnRoute(userLocation, route)) {
                     console.log(`⚠ Usuario ${userId} está fuera de la ruta en ${combiId}. Desactivando...`);
+                    await db.ref(`combis/${combiId}/locations/${userId}`).update({ isCombiActive: false });
+                }
+                else if(userData.lastUpdated && isNotUpdatingLocation(userData)){
+                    console.log(`⚠ Usuario ${userId} no ha actualizado hace un minuto en ${combiId}. Desactivando...`);
                     await db.ref(`combis/${combiId}/locations/${userId}`).update({ isCombiActive: false });
                 }
                 else{
